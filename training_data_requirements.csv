@@ -1,0 +1,6 @@
+Data Type,Minimum Hours,Recommended Hours,Sample Rate (kHz),Format,Annotation Required
+Wake-word Audio,5,20,16,WAV/FLAC,Yes
+ASR Training Data,100,1000,16,WAV/FLAC,Yes
+NLU Intent Data,N/A,N/A,N/A,JSON/CSV,Yes
+TTS Voice Samples,10,50,22,WAV/FLAC,Yes
+Negative Samples,50,200,16,WAV/FLAC,Minimal

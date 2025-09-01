@@ -1,0 +1,6 @@
+Model Type,FP32 Size (MB),INT8 Size (MB),INT4 Size (MB),Size Reduction (%)
+ASR (Whisper),244,61,31,87
+NLU (BERT-tiny),67,17,9,87
+TTS (Tacotron2),180,45,23,87
+Wake-word,15,4,2,87
+Total System,506,127,65,87

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with theme toggle -->
+        <header class="app-header">
+            <div class="container flex justify-between items-center">
+                <div class="logo">
+                    <h1>🎙️ Voice Assistant</h1>
+                    <span class="status-badge">Ready</span>
+                </div>
+                <div class="header-controls flex items-center gap-16">
+                    <!-- Theme Toggle -->
+                    <div class="theme-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="themeToggle">
+                            <span class="toggle-slider">
+                                <span class="toggle-icon">🌙</span>
+                            </span>
+                        </label>
+                    </div>
+                    <!-- Settings Button -->
+                    <button class="btn btn--secondary settings-btn" id="settingsBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+                        </svg>
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <div class="container">
+                <!-- Voice Status -->
+                <div class="voice-status">
+                    <h2 class="status-text" id="statusText">Ready to listen</h2>
+                    <p class="wake-word-hint" id="wakeWordHint">Tap the microphone to start</p>
+                </div>
+
+                <!-- Microphone Button -->
+                <div class="mic-section">
+                    <button class="mic-button" id="micButton">
+                        <svg class="mic-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring pulse-ring-2"></div>
+                    </button>
+                </div>
+
+                <!-- Waveform Visualization -->
+                <div class="waveform-container" id="waveformContainer">
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Interaction Cards -->
+                <div class="interaction-cards">
+                    <!-- Transcript Card -->
+                    <div class="card transcript-card">
+                        <div class="card-header">
+                            <h3>💬 What you said</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="transcript-text" id="transcriptText">Your speech will appear here...</p>
+                        </div>
+                    </div>
+
+                    <!-- Response Card -->
+                    <div class="card response-card">
+                        <div class="card-header">
+                            <h3>🤖 Assistant Response</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="response-text" id="responseText">Response will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Commands -->
+                <div class="quick-commands">
+                    <h3>💡 Try saying:</h3>
+                    <div class="command-chips">
+                        <span class="command-chip">"What's the weather?"</span>
+                        <span class="command-chip">"Set a timer"</span>
+                        <span class="command-chip">"Play music"</span>
+                        <span class="command-chip">"Tell me a joke"</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-overlay" id="settingsOverlay"></div>
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>⚙️ Settings</h2>
+                    <button class="close-btn" id="closeSettings">✕</button>
+                </div>
+                
+                <div class="settings-body">
+                    <!-- Theme Section -->
+                    <div class="setting-group">
+                        <h3>🎨 Theme</h3>
+                        <div class="setting-item">
+                            <label>Dark Mode</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="themeToggleSettings">
+                                <span class="toggle-slider">
+                                    <span class="toggle-icon">🌙</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Voice Settings -->
+                    <div class="setting-group">
+                        <h3>🎤 Voice</h3>
+                        <div class="setting-item">
+                            <label for="wakeWordSelect">Wake Word</label>
+                            <select id="wakeWordSelect" class="form-control">
+                                <option value="Hey Assistant">Hey Assistant</option>
+                                <option value="OK Voice">OK Voice</option>
+                                <option value="Hello AI">Hello AI</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="languageSelect">Language</label>
+                            <select id="languageSelect" class="form-control">
+                                <option value="English">English</option>
+                                <option value="Spanish">Spanish</option>
+                                <option value="French">French</option>
+                                <option value="German">German</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics Button -->
+                    <div class="setting-group">
+                        <h3>📊 Advanced</h3>
+                        <button class="btn btn--secondary btn--full-width" id="performanceBtn">
+                            View Performance Metrics
+                        </button>
+                    </div>
+
+                    <!-- Developer Credit -->
+                    <div class="setting-group developer-credit">
+                        <div class="developer-info">
+                            <h4>👨‍💻 Developed by</h4>
+                            <p class="developer-name">Suyash Gondhali</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics Modal -->
+        <div class="modal" id="performanceModal">
+            <div class="modal-overlay" id="performanceOverlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📊 Performance Metrics</h2>
+                    <button class="close-btn" id="closePerformance">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h4>Wake Word Detection</h4>
+                            <div class="metric-value" id="wakeWordLatency">45ms</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Speech Recognition</h4>
+                            <div class="metric-value" id="asrLatency">180ms</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Intent Processing</h4>
+                            <div class="metric-value" id="nluLatency">35ms</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Response Generation</h4>
+                            <div class="metric-value" id="ttsLatency">250ms</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

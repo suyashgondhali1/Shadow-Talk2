@@ -1,0 +1,6 @@
+Component,Target Latency (ms),Accuracy Target (%),Memory Usage (MB),CPU Usage (%),Battery Impact,Optimization Techniques
+Wake-word Detection,<50,95+,5-10,2-5,Minimal,"Quantization, Pruning"
+ASR,<200,90+,50-100,15-30,Low,"INT8 Quantization, NNAPI/Core ML"
+NLU,<50,85+,10-30,5-15,Minimal,"Model Distillation, Quantization"
+TTS,<300,85+,50-150,20-40,Medium,"Voice Cloning, Streaming TTS"
+End-to-End Latency,<600,80+,200-400,40-80,Medium,"Pipeline Optimization, Caching"
